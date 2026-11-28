@@ -10,7 +10,7 @@ import { renderTaskList } from "./ui/taskList";
 import { initForm, startEdit } from "./ui/form";
 
 // Konfigurasi dari .env (non-rahasia)
-const appName: string = import.meta.env.VITE_APP_NAME ?? "Pengelola Daftar Tugas Kuliah";
+const appName: string = import.meta.env.VITE_APP_NAME ?? "TaskFaizM - Pengelola Daftar Tugas Kuliah";
 const appVersion: string = import.meta.env.VITE_APP_VERSION ?? "1.0.0";
 
 let currentFilter: FilterStatus = "Semua";
@@ -562,6 +562,42 @@ document.getElementById("mini-calendar-grid")?.addEventListener("click", (e) => 
 document.getElementById("cal-clear-date")?.addEventListener("click", () => {
   selectedDate = null;
   render();
+});
+
+// Toggle Drawer Menu Mobile
+const appSidebar = document.getElementById("app-sidebar");
+const mobileMenuBtn = document.getElementById("mobile-menu-toggle");
+const sidebarDrawer = document.getElementById("sidebar-drawer");
+
+function syncMobileDrawer(): void {
+  if (!sidebarDrawer || !appSidebar) return;
+  if (window.innerWidth <= 900) {
+    const isOpen = appSidebar.classList.contains("open");
+    sidebarDrawer.hidden = !isOpen;
+  } else {
+    sidebarDrawer.hidden = false;
+  }
+}
+
+syncMobileDrawer();
+window.addEventListener("resize", syncMobileDrawer);
+
+mobileMenuBtn?.addEventListener("click", () => {
+  const isOpen = appSidebar?.classList.toggle("open") ?? false;
+  mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+  mobileMenuBtn.textContent = isOpen ? "✕ Tutup" : "☰ Menu";
+  syncMobileDrawer();
+});
+
+document.querySelectorAll(".sidebar-drawer .nav-item").forEach((item) => {
+  item.addEventListener("click", () => {
+    if (window.innerWidth <= 900 && appSidebar?.classList.contains("open")) {
+      appSidebar.classList.remove("open");
+      mobileMenuBtn?.setAttribute("aria-expanded", "false");
+      if (mobileMenuBtn) mobileMenuBtn.textContent = "☰ Menu";
+      syncMobileDrawer();
+    }
+  });
 });
 
 render();

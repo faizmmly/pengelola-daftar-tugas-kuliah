@@ -1,19 +1,34 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-[hidden] { display: none !important; }
-
-@keyframes slideIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   THEME VARIABLES (LIGHT & DARK MODE)
+   ========================================================= */
 :root {
   --bg-page: #f3f5fb;
   --bg-card: #ffffff;
   --bg-subtle: #f8f9fd;
   --bg-input: #f8f9fd;
   --text-main: #1e2235;
-  --text-muted: #7b819a;
+  --text-muted: #525870;
   --border: rgba(99, 102, 241, 0.11);
   --border-focus: #6366f1;
   --primary: #5b5ce6;
@@ -31,7 +46,7 @@
   --bg-subtle: #1e2238;
   --bg-input: #1e2238;
   --text-main: #f1f3fb;
-  --text-muted: #989eb8;
+  --text-muted: #b0b7d1;
   --border: rgba(129, 140, 248, 0.14);
   --border-focus: #818cf8;
   --primary: #6366f1;
@@ -42,7 +57,10 @@
   --shadow-card: 0 8px 20px -6px rgba(7, 9, 20, 0.35);
 }
 
-html { min-height: 100%; background-color: var(--bg-page); }
+html {
+  min-height: 100%;
+  background-color: var(--bg-page);
+}
 
 body {
   min-height: 100vh;
@@ -58,7 +76,9 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Dashboard Shell 2 Kolom (Sidebar + Main) */
+/* =========================================================
+   DASHBOARD SHELL & SIDEBAR
+   ========================================================= */
 .app-shell {
   width: 100%;
   max-width: 1160px;
@@ -71,7 +91,6 @@ body {
   overflow: hidden;
 }
 
-/* Sidebar Kiri */
 .sidebar {
   background: var(--bg-subtle);
   border-right: 1px solid var(--border);
@@ -79,7 +98,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 28px;
+  gap: 24px;
 }
 
 .sidebar-brand {
@@ -162,178 +181,26 @@ body {
   font-size: 1rem;
 }
 
-/* Kartu Progres Ungu di Bawah Sidebar (Mirip Card Streak Learnova) */
-.sidebar-footer-card {
-  margin-top: auto;
-  background: linear-gradient(145deg, #6366f1 0%, #4f46e5 100%);
-  color: #ffffff;
-  padding: 16px;
-  border-radius: 18px;
-  box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.5);
-}
-
-.mini-progress-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.8rem;
-  margin-bottom: 8px;
-}
-
-.mini-progress-header strong {
-  font-size: 1.05rem;
-}
-
-.mini-progress-track {
-  height: 7px;
+.nav-badge {
+  margin-left: auto;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.24);
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-
-.mini-progress-fill {
-  height: 100%;
-  width: 0%;
-  background: #ffffff;
-  border-radius: 999px;
-  transition: width 0.45s ease;
-}
-
-.sidebar-tip {
-  font-size: 0.75rem;
-  opacity: 0.88;
-  line-height: 1.4;
-}
-
-/* Konten Utama Kanan */
-.main-content {
-  padding: 28px 32px;
-  min-width: 0;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-.greeting-text {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-/* Perbaikan Kontras Teks Muted (>= 4.5:1) */
-:root {
-  --text-muted: #525870;
-}
-[data-theme="dark"] {
-  --text-muted: #b0b7d1;
-}
-
-.topbar h1 {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--text-main);
-  letter-spacing: -0.02em;
-  margin-top: 2px;
-}
-
-.topbar-actions {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.topbar-actions .search-box {
-  flex: 1;
-  max-width: 420px;
-}
-
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.toolbar-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.theme-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 44px;
-  padding: 0 14px;
-  border-radius: 12px;
-  background: var(--bg-subtle);
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  font-size: 0.83rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.theme-toggle-btn:hover {
-  background: var(--primary-soft);
-  color: var(--primary-text);
-}
-
-.overview-section {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-bottom: 22px;
-}
-
-.progress-wrapper {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  padding: 14px 18px;
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.list-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.list-toolbar h2 {
-  font-size: 1.05rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--text-main);
-}
-
-kbd {
-  display: inline-block;
-  padding: 2px 7px;
-  font-size: 0.74rem;
-  font-family: ui-monospace, Consolas, monospace;
   background: var(--bg-card);
+  color: var(--text-muted);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--primary-text);
 }
 
-/* Widget Pomodoro & Data Backup di Sidebar */
+.nav-item.active .nav-badge {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+/* =========================================================
+   WIDGET POMODORO & BACKUP/RESTORE SIDEBAR
+   ========================================================= */
 .pomodoro-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -420,14 +287,43 @@ kbd {
   color: var(--primary-text);
 }
 
-@media (max-width: 900px) {
-  .pomodoro-card,
-  .data-actions {
-    display: none;
-  }
+/* =========================================================
+   MAIN CONTENT & TOPBAR
+   ========================================================= */
+.main-content {
+  padding: 28px 32px;
+  min-width: 0;
 }
 
-/* Clock Pill & Hero Banner ala SRMS */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.topbar-actions {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.topbar-actions .search-box {
+  flex: 1;
+  max-width: 420px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .clock-pill {
   padding: 8px 13px;
   border-radius: 12px;
@@ -439,6 +335,30 @@ kbd {
   font-variant-numeric: tabular-nums;
 }
 
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+/* =========================================================
+   HERO BANNER & OVERVIEW
+   ========================================================= */
 .hero-banner {
   background: linear-gradient(125deg, #eef2ff 0%, #e0e7ff 55%, #dbeafe 100%);
   border: 1px solid rgba(99, 102, 241, 0.16);
@@ -487,11 +407,31 @@ kbd {
   border: 1px solid var(--border);
 }
 
-.hero-emoji { font-size: 1.65rem; }
-.hero-badge-card strong { display: block; font-size: 0.86rem; color: var(--text-main); }
-.hero-badge-card small { font-size: 0.74rem; color: var(--text-muted); }
+.hero-emoji {
+  font-size: 1.65rem;
+}
 
-/* Bento Workspace (Form + Kalender & Donut) */
+.hero-badge-card strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.hero-badge-card small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.overview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+/* =========================================================
+   BENTO WORKSPACE (FORM, KALENDER MINI & DONUT CHART)
+   ========================================================= */
 .bento-workspace {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
@@ -507,19 +447,25 @@ kbd {
   margin-bottom: 14px;
 }
 
-.tpl-btn {
-  padding: 5px 11px;
+.tpl-btn,
+.quick-date-btn {
+  min-height: 40px;
+  padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--text-main);
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
-.tpl-btn:hover {
+.tpl-btn:hover,
+.quick-date-btn:hover {
   border-color: var(--primary);
   background: var(--primary-soft);
   color: var(--primary-text);
@@ -585,9 +531,21 @@ kbd {
   transition: background-color 0.15s ease;
 }
 
-.cal-day:hover:not(.empty) { background: var(--primary-soft); }
-.cal-day.today { background: var(--primary-soft); color: var(--primary-text); font-weight: 800; }
-.cal-day.selected { background: var(--primary); color: #ffffff; }
+.cal-day:hover:not(.empty) {
+  background: var(--primary-soft);
+}
+
+.cal-day.today {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font-weight: 800;
+}
+
+.cal-day.selected {
+  background: var(--primary);
+  color: #ffffff;
+}
+
 .cal-day.has-task::after {
   content: "";
   position: absolute;
@@ -599,7 +557,10 @@ kbd {
   border-radius: 50%;
   background: #f59e0b;
 }
-.cal-day.selected.has-task::after { background: #ffffff; }
+
+.cal-day.selected.has-task::after {
+  background: #ffffff;
+}
 
 /* Donut Chart Widget */
 .donut-widget {
@@ -616,8 +577,18 @@ kbd {
   flex-shrink: 0;
 }
 
-.donut-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.donut-bg { fill: none; stroke: var(--primary-soft); stroke-width: 3.4; }
+.donut-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.donut-bg {
+  fill: none;
+  stroke: var(--primary-soft);
+  stroke-width: 3.4;
+}
+
 .donut-arc {
   fill: none;
   stroke: #10b981;
@@ -635,23 +606,90 @@ kbd {
   justify-content: center;
   line-height: 1.1;
 }
-.donut-center strong { font-size: 0.95rem; color: var(--text-main); }
-.donut-center small { font-size: 0.65rem; color: var(--text-muted); }
 
-.donut-legend { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-.legend-row { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-muted); }
-.legend-row strong { margin-left: auto; color: var(--text-main); }
-.dot { width: 8px; height: 8px; border-radius: 50%; }
-.dot.done { background: #10b981; }
-.dot.pending { background: #6366f1; }
-.dot.late { background: #ef4444; }
-
-@media (max-width: 960px) {
-  .bento-workspace { grid-template-columns: 1fr; }
-  .hero-banner { flex-direction: column; align-items: flex-start; }
+.donut-center strong {
+  font-size: 0.95rem;
+  color: var(--text-main);
 }
 
-/* Focus Ring Jelas untuk Navigasi Keyboard & Aksesibilitas */
+.donut-center small {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.donut-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.legend-row strong {
+  margin-left: auto;
+  color: var(--text-main);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot.done {
+  background: #10b981;
+}
+
+.dot.pending {
+  background: #6366f1;
+}
+
+.dot.late {
+  background: #ef4444;
+}
+
+/* =========================================================
+   TOOLBAR & ACCESSIBILITY
+   ========================================================= */
+.list-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.list-toolbar h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 0.74rem;
+  font-family: ui-monospace, Consolas, monospace;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--primary-text);
+}
+
 button:focus-visible,
 select:focus-visible,
 input:focus-visible,
@@ -660,18 +698,17 @@ input:focus-visible,
   outline-offset: 2px;
 }
 
-/* Touch Target Minimal 40px pada Chip Tanggal & Template */
-.quick-date-btn,
-.tpl-btn {
-  min-height: 40px;
-  padding: 8px 14px;
-  font-size: 0.8rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+@media (max-width: 960px) {
+  .bento-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
-/* Mode Kurangi Gerak (Aksesibilitas) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -685,21 +722,4 @@ input:focus-visible,
   .confetti-piece {
     display: none !important;
   }
-}
-
-.nav-badge {
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: var(--bg-card);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-}
-
-.nav-item.active .nav-badge {
-  background: var(--primary);
-  color: #ffffff;
-  border-color: var(--primary);
 }

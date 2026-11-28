@@ -8,53 +8,63 @@
   <body>
     <div class="app-shell">
       <!-- SIDEBAR KIRI -->
-      <aside class="sidebar">
+      <aside class="sidebar" id="app-sidebar">
         <div class="sidebar-brand">
-          <div class="brand-logo" aria-hidden="true">🎓</div>
-          <div>
-            <strong class="brand-name">TaskNova</strong>
-            <small id="app-version" class="brand-version"></small>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="brand-logo" aria-hidden="true">🎓</div>
+            <div>
+              <strong class="brand-name">TaskFaizM</strong>
+              <small id="app-version" class="brand-version"></small>
+            </div>
           </div>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="sidebar-drawer">
+            ☰ Menu
+          </button>
         </div>
 
-        <nav class="sidebar-nav" aria-label="Navigasi Dashboard">
-          <span class="nav-section-label">MENU UTAMA</span>
-          <button type="button" class="nav-item active" data-nav-filter="Semua">
-            <span class="nav-icon" aria-hidden="true">📊</span>
-            <span>Semua Tugas</span>
-          </button>
-          <button type="button" class="nav-item" data-nav-filter="Belum Selesai">
-            <span class="nav-icon" aria-hidden="true">⏳</span>
-            <span>Belum Selesai</span>
-          </button>
-          <button type="button" class="nav-item" data-nav-filter="Selesai">
-            <span class="nav-icon" aria-hidden="true">✅</span>
-            <span>Selesai</span>
-          </button>
-          <button type="button" id="nav-focus-form" class="nav-item">
-            <span class="nav-icon" aria-hidden="true">➕</span>
-            <span>Tambah Tugas</span>
-          </button>
-        </nav>
+        <div id="sidebar-drawer" class="sidebar-drawer">
+          <nav class="sidebar-nav" aria-label="Navigasi Dashboard">
+            <span class="nav-section-label">MENU UTAMA</span>
+            <button type="button" class="nav-item active" data-nav-filter="Semua">
+              <span class="nav-icon" aria-hidden="true">📊</span>
+              <span>Semua</span>
+              <span id="badge-all" class="nav-badge">0</span>
+            </button>
+            <button type="button" class="nav-item" data-nav-filter="Belum Selesai">
+              <span class="nav-icon" aria-hidden="true">⏳</span>
+              <span>Belum</span>
+              <span id="badge-pending" class="nav-badge">0</span>
+            </button>
+            <button type="button" class="nav-item" data-nav-filter="Selesai">
+              <span class="nav-icon" aria-hidden="true">✅</span>
+              <span>Selesai</span>
+              <span id="badge-done" class="nav-badge">0</span>
+            </button>
+            <button type="button" id="nav-focus-form" class="nav-item">
+              <span class="nav-icon" aria-hidden="true">➕</span>
+              <span>Tambah</span>
+            </button>
+          </nav>
 
-        <!-- Widget Fokus Pomodoro Mini -->
-        <div class="pomodoro-card">
-          <div class="pomodoro-header">
-            <span>⏱️ Fokus Belajar</span>
-            <span class="pomodoro-tag">25m</span>
+          <!-- Widget Fokus Pomodoro Mini -->
+          <div class="pomodoro-card">
+            <div class="pomodoro-header">
+              <span>⏱️ Fokus Belajar</span>
+              <span class="pomodoro-tag">25m</span>
+            </div>
+            <div id="pomodoro-display" class="pomodoro-time">25:00</div>
+            <div class="pomodoro-controls">
+              <button type="button" id="pomo-toggle" class="pomo-btn primary">Mulai</button>
+              <button type="button" id="pomo-reset" class="pomo-btn">Reset</button>
+            </div>
           </div>
-          <div id="pomodoro-display" class="pomodoro-time">25:00</div>
-          <div class="pomodoro-controls">
-            <button type="button" id="pomo-toggle" class="pomo-btn primary">Mulai</button>
-            <button type="button" id="pomo-reset" class="pomo-btn">Reset</button>
-          </div>
-        </div>
 
-        <!-- Backup & Restore Data -->
-        <div class="data-actions">
-          <button type="button" id="export-json-btn" class="data-btn" title="Unduh cadangan tugas (.json)">📥 Backup</button>
-          <label for="import-json-input" class="data-btn" title="Pulihkan data dari file (.json)">📤 Restore</label>
-          <input type="file" id="import-json-input" accept="application/json" hidden />
+          <!-- Backup & Restore Data -->
+          <div class="data-actions">
+            <button type="button" id="export-json-btn" class="data-btn" title="Unduh cadangan tugas (.json)">📥 Backup</button>
+            <label for="import-json-input" class="data-btn" title="Pulihkan data dari file (.json)">📤 Restore</label>
+            <input type="file" id="import-json-input" accept="application/json" hidden />
+          </div>
         </div>
       </aside>
 
@@ -192,21 +202,9 @@
 
           <div class="toolbar-right">
             <div id="filters" class="filters">
-             <button type="button" class="nav-item active" data-nav-filter="Semua">
-              <span class="nav-icon" aria-hidden="true">📊</span>
-              <span>Semua Tugas</span>
-              <span id="badge-all" class="nav-badge">0</span>
-            </button>
-            <button type="button" class="nav-item" data-nav-filter="Belum Selesai">
-              <span class="nav-icon" aria-hidden="true">⏳</span>
-              <span>Belum Selesai</span>
-              <span id="badge-pending" class="nav-badge">0</span>
-            </button>
-            <button type="button" class="nav-item" data-nav-filter="Selesai">
-              <span class="nav-icon" aria-hidden="true">✅</span>
-              <span>Selesai</span>
-              <span id="badge-done" class="nav-badge">0</span>
-            </button>
+              <button type="button" data-filter="Semua" class="active">Semua</button>
+              <button type="button" data-filter="Belum Selesai">Belum Selesai</button>
+              <button type="button" data-filter="Selesai">Selesai</button>
             </div>
 
             <div class="sort-box">
