@@ -6,79 +6,231 @@
     <title>Pengelola Daftar Tugas Kuliah</title>
   </head>
   <body>
-    <main class="container">
-      <header class="app-header">
-        <div>
-          <h1 id="app-title"></h1>
-          <p class="app-subtitle">Kelola tugas kuliah dengan mudah dan terstruktur</p>
-        </div>
-        <small id="app-version" class="version-badge"></small>
-      </header>
-
-      <div id="reminder-banner" class="reminder" role="status" aria-live="polite" hidden></div>
-
-      <!-- Form Input Tugas -->
-      <section class="card form-card">
-        <h2>Tambah Tugas Baru</h2>
-        <form id="task-form">
-          <div class="field">
-            <label for="title">Judul Tugas</label>
-            <input id="title" placeholder="Judul tugas (contoh: Buat Makalah IMK)" required />
-          </div>
-
-          <div class="field">
-            <label for="course">Mata kuliah</label>
-            <input id="course" autocomplete="off" placeholder="Contoh: Interaksi Manusia Komputer" required />
-          </div>
-
-          <div class="field">
-            <label for="deadline">Deadline</label>
-            <input id="deadline" type="date" required />
-          </div>
-
-            <button id="submit-btn" type="submit" class="btn-primary">Tambah Tugas</button>
-            <button id="cancel-btn" type="button" class="btn-secondary" hidden>Batal Edit</button>
-        </form>
-      </section>
-
-      <!-- Pencarian & Filter & Statistik -->
-      <section class="control-section">
-        <div class="search-box">
-          <input type="text" id="search-input" placeholder="🔍 Cari judul atau mata kuliah..." />
-        </div>
-        
-        <div class="filter-stats-wrapper">
-          <p id="stats" class="stats"></p>
-          <div id="filters" class="filters">
-            <button data-filter="Semua" class="active">Semua</button>
-            <button data-filter="Belum Selesai">Belum Selesai</button>
-            <button data-filter="Selesai">Selesai</button>
+    <div class="app-shell">
+      <!-- SIDEBAR KIRI -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-logo" aria-hidden="true">🎓</div>
+          <div>
+            <strong class="brand-name">TaskNova</strong>
+            <small id="app-version" class="brand-version"></small>
           </div>
         </div>
 
-        <!-- Progress bar (tambahan baru) -->
-        <div class="progress" aria-hidden="true">
-          <div id="progress-bar" class="progress-bar"></div>
+        <nav class="sidebar-nav" aria-label="Navigasi Dashboard">
+          <span class="nav-section-label">MENU UTAMA</span>
+          <button type="button" class="nav-item active" data-nav-filter="Semua">
+            <span class="nav-icon" aria-hidden="true">📊</span>
+            <span>Semua Tugas</span>
+          </button>
+          <button type="button" class="nav-item" data-nav-filter="Belum Selesai">
+            <span class="nav-icon" aria-hidden="true">⏳</span>
+            <span>Belum Selesai</span>
+          </button>
+          <button type="button" class="nav-item" data-nav-filter="Selesai">
+            <span class="nav-icon" aria-hidden="true">✅</span>
+            <span>Selesai</span>
+          </button>
+          <button type="button" id="nav-focus-form" class="nav-item">
+            <span class="nav-icon" aria-hidden="true">➕</span>
+            <span>Tambah Tugas</span>
+          </button>
+        </nav>
+
+        <!-- Widget Fokus Pomodoro Mini -->
+        <div class="pomodoro-card">
+          <div class="pomodoro-header">
+            <span>⏱️ Fokus Belajar</span>
+            <span class="pomodoro-tag">25m</span>
+          </div>
+          <div id="pomodoro-display" class="pomodoro-time">25:00</div>
+          <div class="pomodoro-controls">
+            <button type="button" id="pomo-toggle" class="pomo-btn primary">Mulai</button>
+            <button type="button" id="pomo-reset" class="pomo-btn">Reset</button>
+          </div>
         </div>
 
-        <div id="stats-detail" class="stats-detail"></div>
-
-        <div class="sort-box">
-          <label for="sort-select">Urutkan:</label>
-          <select id="sort-select">
-            <option value="deadline">Deadline terdekat</option>
-            <option value="terbaru">Terbaru ditambahkan</option>
-            <option value="nama">Nama (A-Z)</option>
-          </select>
+        <!-- Backup & Restore Data -->
+        <div class="data-actions">
+          <button type="button" id="export-json-btn" class="data-btn" title="Unduh cadangan tugas (.json)">📥 Backup</button>
+          <label for="import-json-input" class="data-btn" title="Pulihkan data dari file (.json)">📤 Restore</label>
+          <input type="file" id="import-json-input" accept="application/json" hidden />
         </div>
-      </section>
+      </aside>
 
-      <!-- Daftar Tugas -->
-      <ul id="task-list" class="task-list"></ul>
+      <!-- KONTEN UTAMA KANAN -->
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-actions">
+            <div class="search-box">
+              <input type="text" id="search-input" placeholder="🔍 Cari tugas atau mata kuliah... (/)" />
+              <button id="clear-search-btn" type="button" class="clear-search-btn" title="Hapus pencarian" hidden>&times;</button>
+            </div>
 
-    <div id="toast" class="toast">Notifikasi</div>
+            <div class="topbar-right">
+              <span id="live-clock" class="clock-pill" aria-label="Waktu saat ini"></span>
+              <button id="theme-toggle" type="button" class="theme-toggle-btn" aria-label="Ganti Tema">
+                <span id="theme-icon" aria-hidden="true">🌙</span>
+                <span id="theme-label">Dark</span>
+              </button>
+            </div>
+          </div>
+        </header>
 
-    <script type="module" src="/src/main.ts"></script>
+        <!-- Hero Welcome Banner -->
+        <section class="hero-banner">
+          <div class="hero-text">
+            <span id="dynamic-greeting" class="hero-greeting">Selamat Belajar 👋</span>
+            <h1 id="app-title">Pengelola Daftar Tugas Kuliah</h1>
+            <p class="hero-quote">Tetap konsisten selesaikan tugas satu per satu hari ini.</p>
+          </div>
+          <div class="hero-badge-card">
+            <span class="hero-emoji" aria-hidden="true">📚</span>
+            <div>
+              <strong id="today-date-label">Hari Ini</strong>
+              <small>Semester Aktif</small>
+            </div>
+          </div>
+        </section>
+
+        <div id="reminder-banner" class="reminder" role="status" aria-live="polite" hidden></div>
+
+        <!-- Ringkasan Statistik (Tanpa Duplikasi Teks Total/Progres Ganda) -->
+        <section class="overview-section">
+          <div id="stats-detail" class="stats-detail"></div>
+          <!-- Elemen tersembunyi untuk menjaga kompatibilitas statsPanel.ts tanpa duplikasi visual -->
+          <p id="stats" class="stats" hidden></p>
+          <div class="progress" hidden><div id="progress-bar" class="progress-bar"></div></div>
+        </section>
+
+        <!-- Bento Grid: Form Tambah Tugas + Kalender & Donut Chart -->
+        <section class="bento-workspace">
+          <div id="form-section" class="card form-card">
+            <div class="card-header-row">
+              <h2 id="form-heading">Tambah Tugas Baru</h2>
+              <span class="shortcut-hint">Tekan <kbd>/</kbd> cari cepat</span>
+            </div>
+
+            <div class="quick-templates" aria-label="Template Tugas Cepat">
+              <button type="button" class="tpl-btn" data-tpl="Makalah: ">📝 Makalah</button>
+              <button type="button" class="tpl-btn" data-tpl="Praktikum: ">💻 Praktikum</button>
+              <button type="button" class="tpl-btn" data-tpl="Presentasi PPT: ">📊 Presentasi</button>
+              <button type="button" class="tpl-btn" data-tpl="Resume Materi: ">📖 Resume</button>
+            </div>
+
+            <form id="task-form">
+              <div class="field field-full">
+                <label for="title">Judul Tugas</label>
+                <input id="title" placeholder="Contoh: Membuat Laporan Praktikum Web" required />
+              </div>
+
+              <div class="field">
+                <label for="course">Mata Kuliah</label>
+                <input id="course" list="course-suggestions" autocomplete="off" placeholder="Contoh: Pengembangan Aplikasi Web" required />
+                <datalist id="course-suggestions"></datalist>
+              </div>
+
+              <div class="field">
+                <label for="deadline">Deadline</label>
+                <input id="deadline" type="date" required />
+                <div class="quick-dates" aria-label="Pintasan tanggal deadline">
+                  <button type="button" class="quick-date-btn" data-days="0">Hari Ini</button>
+                  <button type="button" class="quick-date-btn" data-days="1">Besok</button>
+                  <button type="button" class="quick-date-btn" data-days="7">+7 Hari</button>
+                </div>
+              </div>
+
+              <div class="form-actions field-full">
+                <button id="submit-btn" type="submit" class="btn-primary">Tambah Tugas</button>
+                <button id="cancel-btn" type="button" class="btn-secondary" hidden>Batal Edit</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Kolom Kanan: Mini Calendar & Donut Chart -->
+          <div class="side-widgets">
+            <div class="widget-card">
+              <div class="widget-header">
+                <strong id="cal-month-label">Kalender</strong>
+                <button type="button" id="cal-clear-date" class="widget-link-btn" hidden>Reset Tanggal</button>
+              </div>
+              <div class="cal-weekdays">
+                <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+              </div>
+              <div id="mini-calendar-grid" class="cal-grid"></div>
+            </div>
+
+            <div class="widget-card donut-widget">
+              <div class="donut-ring-wrap">
+                <svg viewBox="0 0 36 36" class="donut-svg" aria-hidden="true">
+                  <path class="donut-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path id="donut-progress-arc" class="donut-arc" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="donut-center">
+                  <strong id="donut-percent">0%</strong>
+                  <small>Selesai</small>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div class="legend-row"><span class="dot done"></span><span>Selesai</span><strong id="leg-done">0</strong></div>
+                <div class="legend-row"><span class="dot pending"></span><span>Belum selesai</span><strong id="leg-pending">0</strong></div>
+                <div class="legend-row"><span class="dot late"></span><span>Lewat deadline</span><strong id="leg-late">0</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Toolbar Daftar Tugas -->
+        <section class="list-toolbar">
+          <div class="toolbar-left">
+            <h2>Daftar Tugas Kuliah</h2>
+            <div class="view-switcher" role="group" aria-label="Mode Tampilan">
+              <button type="button" class="view-btn active" data-view="list">📋 Daftar</button>
+              <button type="button" class="view-btn" data-view="agenda">📅 Agenda</button>
+            </div>
+          </div>
+
+          <div class="toolbar-right">
+            <div id="filters" class="filters">
+             <button type="button" class="nav-item active" data-nav-filter="Semua">
+              <span class="nav-icon" aria-hidden="true">📊</span>
+              <span>Semua Tugas</span>
+              <span id="badge-all" class="nav-badge">0</span>
+            </button>
+            <button type="button" class="nav-item" data-nav-filter="Belum Selesai">
+              <span class="nav-icon" aria-hidden="true">⏳</span>
+              <span>Belum Selesai</span>
+              <span id="badge-pending" class="nav-badge">0</span>
+            </button>
+            <button type="button" class="nav-item" data-nav-filter="Selesai">
+              <span class="nav-icon" aria-hidden="true">✅</span>
+              <span>Selesai</span>
+              <span id="badge-done" class="nav-badge">0</span>
+            </button>
+            </div>
+
+            <div class="sort-box">
+              <label for="sort-select">Urutkan:</label>
+              <select id="sort-select">
+                <option value="deadline">Deadline terdekat</option>
+                <option value="terbaru">Terbaru ditambahkan</option>
+                <option value="nama">Nama (A-Z)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <div id="active-course-bar" class="active-course-bar" hidden>
+          <span>Filter Mata Kuliah: <strong id="active-course-name"></strong></span>
+          <button type="button" id="reset-course-filter" class="reset-course-btn">Tampilkan Semua</button>
+        </div>
+
+        <!-- Daftar Tugas -->
+        <ul id="task-list" class="task-list"></ul>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <!-- Custom Confirmation Modal -->
     <div id="confirm-modal" class="modal-overlay">
@@ -86,10 +238,12 @@
         <h3>Konfirmasi Hapus</h3>
         <p>Apakah Anda yakin ingin menghapus tugas ini?</p>
         <div class="modal-actions">
-          <button id="modal-cancel" class="btn-cancel">Batal</button>
-          <button id="modal-confirm" class="btn-confirm-danger">Hapus</button>
+          <button id="modal-cancel" type="button" class="btn-cancel">Batal</button>
+          <button id="modal-confirm" type="button" class="btn-confirm-danger">Hapus</button>
         </div>
       </div>
     </div>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
