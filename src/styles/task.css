@@ -1,76 +1,177 @@
-/* Sisa gaya lama: lihat catatan di bawah */
-#task-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
-
-.task-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+#task-list,
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 10px;
+}
 
 .task-item {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  padding: 16px;
-  border-radius: 10px;
+  padding: 18px 20px;
+  border-radius: 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-  transition: transform 0.2s, box-shadow 0.2s;
-  border-left: 5px solid #94a3b8;
-  animation: slideIn .3s ease both;
+  gap: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  animation: slideIn 0.25s ease both;
 }
-.task-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
 
-.task-item.is-pending { border-left-color: #f59e0b; }
-.task-item.is-urgent  { border-left-color: #f97316; background: #fff7ed; }
-.task-item.is-late    { border-left-color: #dc2626; background: #fef2f2; }
-.task-item.is-done    { border-left-color: #22c55e; background: #f0fdf4; }
-.task-item.is-done h3 { text-decoration: line-through; opacity: .6; }
+.task-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.12);
+}
 
-.task-info h3 { font-size: 1rem; margin-bottom: 4px; color: var(--text-main); }
+.task-item.is-pending { background: var(--bg-card); }
+.task-item.is-urgent  { background: #fffbf5; border-color: rgba(245, 158, 11, 0.28); }
+.task-item.is-late    { background: #fff7f8; border-color: rgba(244, 63, 94, 0.25); }
+.task-item.is-done    { background: #f6fdf9; border-color: rgba(16, 185, 129, 0.24); }
+.task-item.is-done h3 { text-decoration: line-through; opacity: 0.6; }
+
+[data-theme="dark"] .task-item.is-urgent { background: rgba(245, 158, 11, 0.08); }
+[data-theme="dark"] .task-item.is-late   { background: rgba(244, 63, 94, 0.08); }
+[data-theme="dark"] .task-item.is-done   { background: rgba(16, 185, 129, 0.08); }
+
+.task-info h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-main);
+}
+
 .task-meta {
-  font-size: 0.825rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
   display: flex;
-  gap: 4px;
+  gap: 6px;
   align-items: flex-start;
   flex-wrap: wrap;
   flex-direction: column;
 }
 
-.task-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
 .task-actions button {
-  padding: 6px 12px;
-  border-radius: 6px;
+  padding: 7px 13px;
+  border-radius: 10px;
   border: none;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: transform 0.12s ease, opacity 0.15s ease;
   min-height: 36px;
 }
-.task-actions button:hover { opacity: 0.85; }
 
-.btn-toggle    { background: #e0e7ff; color: #3730a3; }
-.btn-edit      { background: #f1f5f9; color: #334155; }
+.task-actions button:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn-toggle    { background: var(--primary-soft); color: var(--primary-text); }
+.btn-edit      { background: var(--bg-subtle); color: var(--text-main); }
 .btn-duplicate { background: #ecfeff; color: #0e7490; }
-.btn-delete    { background: #fee2e2; color: #b91c1c; }
+.btn-delete    { background: #fff1f2; color: #e11d48; }
 
-.chip { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e0e7ff; color: #3730a3; margin-left: 4px; }
+[data-theme="dark"] .btn-duplicate { background: rgba(6, 182, 212, 0.15); color: #22d3ee; }
+[data-theme="dark"] .btn-delete    { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
+
+.chip {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  margin-left: 4px;
+}
 .chip-urgent { background: #ffedd5; color: #c2410c; }
-.chip-late   { background: #fee2e2; color: #b91c1c; }
+.chip-late   { background: #ffe4e6; color: #be123c; }
 
-.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
-.badge.selesai { background: #d1fae5; color: #065f46; }
-.badge.belum   { background: #fef3c7; color: #92400e; }
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
+.badge.selesai { background: #d1fae5; color: #047857; }
+.badge.belum   { background: #fef3c7; color: #b45309; }
+
+[data-theme="dark"] .chip-urgent   { background: rgba(249, 115, 22, 0.18); color: #fdba74; }
+[data-theme="dark"] .chip-late     { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
+[data-theme="dark"] .badge.selesai { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+[data-theme="dark"] .badge.belum   { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
 
 .empty-state {
   display: block;
   text-align: center;
-  padding: 2rem 1rem;
-  color: #64748b;
+  padding: 2.5rem 1rem;
+  color: var(--text-muted);
   list-style: none;
-  font-style: italic;
   font-size: 0.9rem;
-  background: #f8fafc;
-  border-radius: 8px;
+  background: var(--bg-subtle);
+  border-radius: 16px;
   border: 1px dashed var(--border);
 }
-.empty-icon { font-size: 2.5rem; display: block; margin-bottom: .5rem; }
+.empty-icon { font-size: 2.2rem; display: block; margin-bottom: 0.5rem; }
+
+/* Mode Agenda (Pengelompokan Waktu ala Learnova) */
+.agenda-group {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.agenda-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+.agenda-count {
+  background: var(--bg-card);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.agenda-sublist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 10px;
+  border-left: 2px dashed var(--border);
+}
+
+/* Efek Konfeti Ringan */
+@keyframes confettiFall {
+  0%   { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: confettiFall 2.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
